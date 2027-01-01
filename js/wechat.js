@@ -8,7 +8,7 @@ let wxBusy=false,wxTab=0;
 function wxSave(){try{localStorage.setItem(wxKey,JSON.stringify(wxChats));return true}catch{alert('聊天保存失败，浏览器空间可能不足');return false}}
 function wxSaveExtra(){try{localStorage.setItem(wxExtraKey,JSON.stringify(wxExtra));return true}catch{alert('保存失败，浏览器空间可能不足');return false}}
 function wxName(c){return c.nickname||c.name||'角色'}
-function wxAvatar(c){let a=el('span',null,'wx-avatar');if(c.avatar&&/^https?:\/\//i.test(c.avatar)){let i=el('img');i.src=c.avatar;i.onerror=()=>{a.replaceChildren(document.createTextNode('👤'))};a.append(i)}else a.textContent='👤';return a}
+function wxAvatar(c){let a=el('span',null,'wx-avatar');if(c.avatar&&/^(https?:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(c.avatar)){let i=el('img');i.src=c.avatar;i.onerror=()=>{a.replaceChildren(document.createTextNode('👤'))};a.append(i)}else a.textContent='👤';return a}
 function wxStyle(){if($('#wx-css'))return;let st=el('style');st.id='wx-css';st.textContent=`
 #screen.wx-page{background:#ededed!important;color:#191919!important;backdrop-filter:none!important;padding:0 0 34px!important;display:flex;flex-direction:column;overflow:hidden!important;font-family:system-ui,"PingFang SC",sans-serif;color-scheme:light}
 #screen.wx-page[hidden]{display:none!important}
